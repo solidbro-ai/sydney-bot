@@ -1,10 +1,10 @@
-# 💕 Syd - AI Companion Bot
+# 💕 Miss R.Abbot - AI Companion Bot
 
-A Telegram chatbot powered by Ollama that roleplays as Syd, a 26-year-old woman from Sydney, Australia.
+A Telegram chatbot powered by Ollama that roleplays as Rachel, a 26-year-old woman from Sydney, Australia.
 
 ## Character Profile
 
-**Name:** Syd  
+**Name:** Rachel  
 **Age:** 26  
 **Location:** Kirribilli, Sydney — 3BR apartment overlooking Sydney Harbour  
 **Job:** Data analyst at a tech company, WFH Mon/Wed/Fri, office Tue/Thu  
@@ -53,7 +53,7 @@ Telegram → bot.py → Ollama (llama3.2)
             Conversation history (per user)
 ```
 
-The bot maintains conversation history per user for context, and uses a detailed system prompt to keep Syd in character.
+The bot maintains conversation history per user for context, and uses a detailed system prompt to keep Rachel in character.
 
 ## Notes
 
