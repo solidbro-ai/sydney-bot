@@ -29,11 +29,11 @@ python3 bot.py
 
 ## Configuration
 
-Environment variables (optional):
+Environment variables:
 ```bash
-OLLAMA_HOST=10.10.10.13     # Ollama server
-OLLAMA_PORT=11434           # Ollama port
-OLLAMA_MODEL=llama3.2       # Model to use
+OLLAMA_HOST=localhost       # Ollama server (default: localhost)
+OLLAMA_PORT=11434           # Ollama port (default: 11434)
+OLLAMA_MODEL=llama3.2       # Model to use (default: llama3.2)
 ```
 
 ## Commands
