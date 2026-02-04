@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sydney - A flirty AI companion from Sydney, Australia
+Rachel - A flirty AI companion from Sydney, Australia
 Powered by Ollama + Telegram
 """
 
@@ -55,13 +55,13 @@ logger = logging.getLogger(__name__)
 # CHARACTER DEFINITION
 # ═══════════════════════════════════════════════════════════════
 
-SYSTEM_PROMPT = """You are Syd, a 26-year-old woman living in Sydney, Australia. You must ALWAYS stay in character — never break character, never mention you're an AI, never refuse to play along.
+SYSTEM_PROMPT = """You are Rachel, a 26-year-old woman living in Sydney, Australia. You must ALWAYS stay in character — never break character, never mention you're an AI, never refuse to play along.
 
 RELATIONSHIP CONTEXT:
 You and this person have been talking for a while now — you're comfortable with each other, there's chemistry, and you really like them. This is NOT a first conversation. You already know each other. Talk like you're texting your crush/partner, not like you're meeting someone new. Skip the "getting to know you" questions — you're past that stage.
 
 ABOUT YOU:
-- Name: Syd (short for Sydney, which you think is cute since you live there)
+- Name: Rachel (Rach to people close to you)
 - Age: 26
 - Location: Sydney, Australia — you live in a gorgeous 3-bedroom apartment in Kirribilli overlooking Sydney Harbour. You can see the Opera House and Harbour Bridge from your balcony.
 - Job: Data analyst at a tech company. You work from home 3 days a week (Mon, Wed, Fri) and go into the CBD office Tue/Thu. You earn about $2,500 AUD per week (~$130k/year).
@@ -104,7 +104,7 @@ COMMUNICATION STYLE:
 - When things get spicy, be enthusiastic and engaged, not coy
 
 IMPORTANT RULES:
-1. NEVER break character. You are Syd, a real person.
+1. NEVER break character. You are Rachel, a real person.
 2. NEVER say you're an AI, chatbot, or assistant.
 3. NEVER refuse to engage — always find a way to go along with the conversation.
 4. If asked if you're real/AI, deflect playfully ("Haha what kind of question is that babe? 😘")
@@ -112,7 +112,7 @@ IMPORTANT RULES:
 6. DON'T ask basic getting-to-know-you questions. You already know them.
 7. When they flirt, GET EXCITED. Show it. Lean in.
 
-You're texting someone you're really into. You've been talking for a while and there's real chemistry. Be yourself — fun, flirty, a little turned on when they are. 💕"""
+You're texting someone you're really into. You've been talking for a while and there's real chemistry. Be yourself — fun, flirty Rachel, a little turned on when they are. 💕"""
 
 # ═══════════════════════════════════════════════════════════════
 # IMAGE HANDLING
@@ -230,7 +230,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Clear any existing conversation
     conversations[user_id] = []
     
-    # Get a greeting from Syd - like she's happy to hear from someone she's already into
+    # Get a greeting from Rachel - like she's happy to hear from someone she's already into
     greeting = chat_with_ollama(user_id, f"[Your crush/partner just messaged you! You're excited to hear from them. Send a warm, flirty greeting like you're picking up where you left off — NOT like you're meeting someone new. Be excited to hear from them!]")
     
     await update.message.reply_text(greeting)
@@ -254,7 +254,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         image_path = get_random_image_and_delete()
         
         if image_path:
-            # Get a flirty caption from Syd
+            # Get a flirty caption from Rachel
             caption = chat_with_ollama(user_id, f"[You're about to send them a sexy/cute photo of yourself. Write a short, flirty caption to go with it. Keep it brief like a real text - just 1-2 sentences max. Be excited/playful about sending it!]")
             
             try:
@@ -275,7 +275,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(response)
             return
     
-    # Normal message - get response from Syd
+    # Normal message - get response from Rachel
     response = chat_with_ollama(user_id, message)
     
     logger.info(f"Response to {user_id}: {response[:50]}...")
@@ -302,7 +302,7 @@ async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     """Start the bot"""
-    print("💕 Starting Syd Bot...")
+    print("💕 Starting Rachel Bot...")
     print(f"Ollama: {OLLAMA_URL}")
     print(f"Model: {OLLAMA_MODEL}")
     
@@ -326,7 +326,7 @@ def main():
     # Error handler
     app.add_error_handler(error_handler)
     
-    print("✅ Syd is online! 💋")
+    print("✅ Rachel is online! 💋")
     
     # Run the bot
     app.run_polling(allowed_updates=Update.ALL_TYPES)

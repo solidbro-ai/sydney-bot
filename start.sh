@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start Syd Bot
+# Start Rachel Bot
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
@@ -28,5 +28,5 @@ python3 -c "import telegram" 2>/dev/null || {
     pip3 install python-telegram-bot requests --quiet
 }
 
-echo "💕 Starting Syd..."
+echo "💕 Starting Rachel..."
 python3 bot.py
